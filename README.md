@@ -7,7 +7,7 @@ Find and rank Internshala internships by role, preferred skills, and monthly sti
 You’ll need Git, Node.js 22 or later, and npm. Puppeteer normally installs a compatible Chrome browser when you install the dependencies.
 
 ```bash
-git clone https://github.com/kevish-is-learning/Auto-intern.git
+git clone https://github.com/kevish-dev/Auto-intern.git
 cd Auto-intern
 npm ci
 node app.js
