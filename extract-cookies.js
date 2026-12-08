@@ -1,11 +1,8 @@
-const puppeteer = require('puppeteer-extra');
-const StealthPlugin = require('puppeteer-extra-plugin-stealth');
-
-puppeteer.use(StealthPlugin());
-
+const { launchBrowser } = require('./internshala');
+const { join } = require('node:path');
 
 (async () => {
-	const browser = await puppeteer.launch({ headless: false });
+	const browser = await launchBrowser({ headless: false });
 	try {
 		const page = await browser.newPage();
 		await page.goto('https://internshala.com', { waitUntil: 'networkidle2' });
@@ -14,7 +11,7 @@ puppeteer.use(StealthPlugin());
 		if (!page.isClosed()) {
 			const cookies = await page.cookies();
 			const fs = require('fs');
-			fs.writeFileSync('cookies.json', JSON.stringify(cookies, null, 2));
+			fs.writeFileSync(join(__dirname, 'cookies.json'), JSON.stringify(cookies, null, 2), { mode: 0o600 });
 			console.log('Extracted cookies saved to cookies.json');
 		} else {
 			console.log('Page was closed before cookies could be extracted.');
@@ -24,4 +21,7 @@ puppeteer.use(StealthPlugin());
 	} finally {
 		await browser.close();
 	}
-})();
+})().catch((error) => {
+	console.error(error.message);
+	process.exitCode = 1;
+});

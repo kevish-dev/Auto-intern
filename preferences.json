@@ -1,0 +1,12 @@
+{
+  "searches": ["Frontend-WFH", "Backend-WFH", "FullStack-WFH", "SD-WFH", "BLR-FullStack", "BLR-SD"],
+  "minimumMonthlyStipend": 6000,
+  "includeTitleTerms": ["developer", "development", "software engineer", "frontend", "front end", "backend", "back end", "fullstack", "full stack", "react", "node.js", "javascript", "typescript", "python", "data science", "machine learning", "artificial intelligence", "ai", "ml"],
+  "excludeTitleTerms": ["sales", "marketing", "business development", "data entry", "campus ambassador"],
+  "excludeCompanies": [],
+  "preferredTerms": ["full stack", "fullstack", "react", "next.js", "node.js", "typescript", "javascript"],
+  "applicationFacts": [],
+  "searchConcurrency": 3,
+  "maxCandidates": 12,
+  "maxSubmissionAttempts": 8
+}
